@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a Security Vulnerability
+    url: https://github.com/technuances/HandsOnLearning/security/advisories/new
+    about: Privately report potential security vulnerabilities.
+  - name: General Course Queries
+    url: https://www.technuances.com
+    about: Visit Tech Nuances for general course-related queries.

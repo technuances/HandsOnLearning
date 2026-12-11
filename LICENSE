@@ -1,0 +1,82 @@
+Tech Nuances™ Educational and Engineering Use License
+
+Version 1.0
+
+Copyright © 2026 Sentvis Technologies Private Limited.
+
+All rights reserved except as expressly granted under this license.
+
+1. Scope
+
+This license applies to the source code, notebooks, examples, exercises, documentation, datasets and other learning materials made available in this repository by Sentvis Technologies Private Limited under the Tech Nuances™ brand, unless otherwise specified.
+
+2. Permitted Use
+
+Subject to the conditions of this license, permission is granted, free of charge, to individuals and organizations to:
+
+- Access, download, clone and fork this repository.
+- Execute, study and modify its contents for educational, research and personal development purposes.
+- Use and adapt source code for professional and commercial engineering projects.
+- Incorporate source code, including modified versions, into software applications, products and services.
+- Distribute software applications, products and services incorporating such code, subject to the restrictions below.
+- Reference and link to the original repository.
+
+Commercial use of source code as part of a software application, product or service is permitted without payment of licensing fees.
+
+3. Restrictions
+
+Without prior written authorization from Sentvis Technologies Private Limited, users may not:
+
+- Sell, sublicense or commercially redistribute the repository or its contents as standalone source code or learning materials.
+- Reproduce, repackage or distribute substantial portions of the learning materials as part of external courses, tutorials, training programs, certifications or educational products, whether free or paid.
+- Circumvent these restrictions by making superficial modifications, translations or changes to the presentation of the materials.
+- Misrepresent the original authorship or ownership of the materials.
+- Use the Tech Nuances™ name, logo or other brand assets in a manner that implies endorsement, affiliation or authorization.
+
+These restrictions do not prohibit legitimate incorporation of source code into commercial software products and services as permitted under Section 2.
+
+Nothing in this license limits rights granted under applicable law or the applicable GitHub Terms of Service, including permitted viewing and forking of public repositories.
+
+4. Attribution
+
+Existing copyright and license notices must be retained in copies and substantial portions of the original materials, including modified source code.
+
+For commercial applications incorporating the source code, attribution may be provided through accompanying documentation, source code notices or third-party software notices.
+
+Public-facing display of the Tech Nuances™ brand within such applications is not required.
+
+5. Third-Party Components
+
+Third-party libraries, datasets, frameworks and other components referenced or included in this repository remain subject to their respective licenses.
+
+This license does not modify or supersede the licensing terms applicable to third-party components.
+
+6. Intellectual Property and Trademarks
+
+Ownership of the original materials remains with Sentvis Technologies Private Limited or their respective rights holders.
+
+Except for the permissions expressly granted under this license, no additional intellectual property or trademark rights are granted.
+
+7. Disclaimer of Warranty
+
+The materials are provided "AS IS", without warranty of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose and non-infringement.
+
+The implementations are primarily intended to support learning and engineering experimentation. Users are responsible for independently validating their suitability, security, reliability and performance before using them in production environments.
+
+8. Limitation of Liability
+
+To the maximum extent permitted by applicable law, Sentvis Technologies Private Limited, its authors and contributors shall not be liable for any claims, damages, losses or other liabilities arising from the use, modification or distribution of the materials.
+
+9. Termination
+
+The permissions granted under this license terminate upon material violation of its terms.
+
+Termination does not affect rights independently granted under applicable law, third-party licenses or the applicable GitHub Terms of Service.
+
+10. Additional Permissions
+
+Requests for permissions beyond the scope of this license, including institutional training, commercial redistribution and educational partnerships, may be directed to Sentvis Technologies Private Limited through the official Tech Nuances™ website.
+
+https://www.technuances.com
+
+End of License.

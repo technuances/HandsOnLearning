@@ -1,0 +1,57 @@
+name: Environment Issue
+description: Report installation, dependency or execution problems.
+labels:
+- environment
+body:
+- type: markdown
+  attributes:
+    value: Thank you for helping improve Tech Nuances™. Please do not include credentials, personal data or confidential information. Report security vulnerabilities privately via the Security tab.
+- type: checkboxes
+  id: duplicate-check
+  attributes:
+    label: Before submitting
+    options:
+    - label: I searched existing issues and did not find a duplicate.
+      required: true
+- type: input
+  id: course
+  attributes:
+    label: Course name
+    description: 'Example: AI & ML Foundations'
+  validations:
+    required: true
+- type: input
+  id: module-lab
+  attributes:
+    label: Module and lab
+    description: Include the module/lab name, number or file path.
+  validations:
+    required: true
+- type: textarea
+  id: problem
+  attributes:
+    label: Problem description
+    description: Describe the installation or execution problem.
+  validations:
+    required: true
+- type: textarea
+  id: reproduce
+  attributes:
+    label: Steps to reproduce
+    description: Include the commands you executed.
+  validations:
+    required: true
+- type: textarea
+  id: environment
+  attributes:
+    label: Environment and software versions
+    description: Include OS, runtime, package manager and relevant dependency versions.
+  validations:
+    required: true
+- type: textarea
+  id: logs
+  attributes:
+    label: Error messages or logs
+    description: Provide the relevant output. Redact sensitive information; if no error is displayed, describe the observed output.
+  validations:
+    required: true

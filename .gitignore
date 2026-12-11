@@ -1,0 +1,46 @@
+# Local secrets and credentials; commit only sanitized templates
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Python and Jupyter
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+
+# .NET
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+TestResults/
+
+# JavaScript / TypeScript and common build outputs
+node_modules/
+dist/
+coverage/
+
+# IDE-generated files
+.vs/
+.idea/
+
+# Operating system and temporary files
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+tmp/

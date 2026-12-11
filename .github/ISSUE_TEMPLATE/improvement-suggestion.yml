@@ -1,0 +1,50 @@
+name: Improvement Suggestion
+description: Suggest enhancements to existing implementations.
+labels:
+- enhancement
+body:
+- type: markdown
+  attributes:
+    value: Thank you for helping improve Tech Nuances™. Please do not include credentials, personal data or confidential information. Report security vulnerabilities privately via the Security tab.
+- type: checkboxes
+  id: duplicate-check
+  attributes:
+    label: Before submitting
+    options:
+    - label: I searched existing issues and did not find a duplicate.
+      required: true
+- type: input
+  id: course
+  attributes:
+    label: Course name
+    description: 'Example: AI & ML Foundations'
+  validations:
+    required: true
+- type: input
+  id: module-lab
+  attributes:
+    label: Module and lab
+    description: Include the module/lab name, number or file path.
+  validations:
+    required: true
+- type: textarea
+  id: problem
+  attributes:
+    label: Problem description
+    description: Describe the limitation or opportunity.
+  validations:
+    required: true
+- type: textarea
+  id: suggestion
+  attributes:
+    label: Suggested improvement
+    description: Describe the change you propose.
+  validations:
+    required: true
+- type: textarea
+  id: rationale
+  attributes:
+    label: Rationale and benefits
+    description: Explain how this improves learning or engineering quality.
+  validations:
+    required: true

@@ -1,0 +1,50 @@
+name: Content Correction
+description: Report mathematical, conceptual or documentation inaccuracies.
+labels:
+- documentation
+body:
+- type: markdown
+  attributes:
+    value: Thank you for helping improve Tech Nuances™. Please do not include credentials, personal data or confidential information. Report security vulnerabilities privately via the Security tab.
+- type: checkboxes
+  id: duplicate-check
+  attributes:
+    label: Before submitting
+    options:
+    - label: I searched existing issues and did not find a duplicate.
+      required: true
+- type: input
+  id: course
+  attributes:
+    label: Course name
+    description: 'Example: AI & ML Foundations'
+  validations:
+    required: true
+- type: input
+  id: module-lab
+  attributes:
+    label: Module and lab
+    description: Include the module/lab name, number or file path.
+  validations:
+    required: true
+- type: textarea
+  id: problem
+  attributes:
+    label: Problem description
+    description: Identify the inaccurate statement, calculation or documentation.
+  validations:
+    required: true
+- type: textarea
+  id: correction
+  attributes:
+    label: Proposed correction
+    description: Explain the correction you suggest.
+  validations:
+    required: true
+- type: textarea
+  id: rationale
+  attributes:
+    label: Rationale and references
+    description: Explain why the correction is needed, with references if available.
+  validations:
+    required: false
