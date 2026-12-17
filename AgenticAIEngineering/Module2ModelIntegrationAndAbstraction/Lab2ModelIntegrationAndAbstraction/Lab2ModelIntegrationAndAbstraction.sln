@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37930.15 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab2ModelIntegrationAndAbstraction", "Lab2ModelIntegrationAndAbstraction.csproj", "{66E6CC64-1E2E-466F-8BB3-EF2B3A321C38}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{66E6CC64-1E2E-466F-8BB3-EF2B3A321C38}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{66E6CC64-1E2E-466F-8BB3-EF2B3A321C38}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{66E6CC64-1E2E-466F-8BB3-EF2B3A321C38}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{66E6CC64-1E2E-466F-8BB3-EF2B3A321C38}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {28DC7C10-A4E7-4C7F-A881-6106E2A33A7E}
+	EndGlobalSection
+EndGlobal

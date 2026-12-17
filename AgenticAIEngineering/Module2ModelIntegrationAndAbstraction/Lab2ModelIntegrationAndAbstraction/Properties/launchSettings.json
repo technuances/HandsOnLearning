@@ -1,0 +1,18 @@
+{
+  "profiles": {
+    "OfflineSelfTests": {
+      "commandName": "Project",
+      "commandLineArgs": "--self-test"
+    },
+    "LiveAgentInvestigation": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "AZURE_OPENAI_ENDPOINT": "https://ai-tn-learning-sin-01.openai.azure.com",
+        "AZURE_OPENAI_DEPLOYMENT": "gpt-5.4-mini",
+        "AZURE_AUTH_MODE": "AzureCli",
+        "AGENT_MAX_MODEL_INVOCATIONS": "8",
+        "AGENT_MAX_TOOL_CALLS": "6"
+      }
+    }
+  }
+}

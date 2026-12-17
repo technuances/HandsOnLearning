@@ -1,0 +1,255 @@
+{
+  "metrics": [
+    {
+      "service": "checkout-service",
+      "metric": "request_latency_ms",
+      "aggregation": "p95",
+      "unit": "ms",
+      "interval_minutes": 5,
+      "points": [
+        {
+          "timestamp": "2026-12-12T09:50:00Z",
+          "value": 175
+        },
+        {
+          "timestamp": "2026-12-12T09:55:00Z",
+          "value": 180
+        },
+        {
+          "timestamp": "2026-12-12T10:00:00Z",
+          "value": 180
+        },
+        {
+          "timestamp": "2026-12-12T10:05:00Z",
+          "value": 195
+        },
+        {
+          "timestamp": "2026-12-12T10:10:00Z",
+          "value": 850
+        },
+        {
+          "timestamp": "2026-12-12T10:15:00Z",
+          "value": 1450
+        },
+        {
+          "timestamp": "2026-12-12T10:20:00Z",
+          "value": 1510
+        },
+        {
+          "timestamp": "2026-12-12T10:25:00Z",
+          "value": 1480
+        }
+      ]
+    },
+    {
+      "service": "checkout-service",
+      "metric": "cpu_percent",
+      "aggregation": "average",
+      "unit": "percent",
+      "interval_minutes": 5,
+      "points": [
+        {
+          "timestamp": "2026-12-12T09:50:00Z",
+          "value": 40
+        },
+        {
+          "timestamp": "2026-12-12T09:55:00Z",
+          "value": 41
+        },
+        {
+          "timestamp": "2026-12-12T10:00:00Z",
+          "value": 41
+        },
+        {
+          "timestamp": "2026-12-12T10:05:00Z",
+          "value": 42
+        },
+        {
+          "timestamp": "2026-12-12T10:10:00Z",
+          "value": 43
+        },
+        {
+          "timestamp": "2026-12-12T10:15:00Z",
+          "value": 43
+        },
+        {
+          "timestamp": "2026-12-12T10:20:00Z",
+          "value": 44
+        },
+        {
+          "timestamp": "2026-12-12T10:25:00Z",
+          "value": 43
+        }
+      ]
+    },
+    {
+      "service": "checkout-service",
+      "metric": "error_rate_percent",
+      "aggregation": "rate",
+      "unit": "percent",
+      "interval_minutes": 5,
+      "points": [
+        {
+          "timestamp": "2026-12-12T09:50:00Z",
+          "value": 0.2
+        },
+        {
+          "timestamp": "2026-12-12T09:55:00Z",
+          "value": 0.2
+        },
+        {
+          "timestamp": "2026-12-12T10:00:00Z",
+          "value": 0.2
+        },
+        {
+          "timestamp": "2026-12-12T10:05:00Z",
+          "value": 0.3
+        },
+        {
+          "timestamp": "2026-12-12T10:10:00Z",
+          "value": 2.1
+        },
+        {
+          "timestamp": "2026-12-12T10:15:00Z",
+          "value": 4.8
+        },
+        {
+          "timestamp": "2026-12-12T10:20:00Z",
+          "value": 5.0
+        },
+        {
+          "timestamp": "2026-12-12T10:25:00Z",
+          "value": 4.7
+        }
+      ]
+    },
+    {
+      "service": "checkout-service",
+      "metric": "connection_acquisition_duration_ms",
+      "aggregation": "p95",
+      "unit": "ms",
+      "interval_minutes": 5,
+      "dependency": "checkout-db",
+      "points": [
+        {
+          "timestamp": "2026-12-12T09:50:00Z",
+          "value": 8
+        },
+        {
+          "timestamp": "2026-12-12T09:55:00Z",
+          "value": 9
+        },
+        {
+          "timestamp": "2026-12-12T10:00:00Z",
+          "value": 10
+        },
+        {
+          "timestamp": "2026-12-12T10:05:00Z",
+          "value": 11
+        },
+        {
+          "timestamp": "2026-12-12T10:10:00Z",
+          "value": 680
+        },
+        {
+          "timestamp": "2026-12-12T10:15:00Z",
+          "value": 1220
+        },
+        {
+          "timestamp": "2026-12-12T10:20:00Z",
+          "value": 1300
+        },
+        {
+          "timestamp": "2026-12-12T10:25:00Z",
+          "value": 1250
+        }
+      ]
+    },
+    {
+      "service": "checkout-service",
+      "metric": "query_duration_ms",
+      "aggregation": "p95",
+      "unit": "ms",
+      "interval_minutes": 5,
+      "dependency": "checkout-db",
+      "points": [
+        {
+          "timestamp": "2026-12-12T09:50:00Z",
+          "value": 42
+        },
+        {
+          "timestamp": "2026-12-12T09:55:00Z",
+          "value": 45
+        },
+        {
+          "timestamp": "2026-12-12T10:00:00Z",
+          "value": 44
+        },
+        {
+          "timestamp": "2026-12-12T10:05:00Z",
+          "value": 46
+        },
+        {
+          "timestamp": "2026-12-12T10:10:00Z",
+          "value": 47
+        },
+        {
+          "timestamp": "2026-12-12T10:15:00Z",
+          "value": 48
+        },
+        {
+          "timestamp": "2026-12-12T10:20:00Z",
+          "value": 46
+        },
+        {
+          "timestamp": "2026-12-12T10:25:00Z",
+          "value": 48
+        }
+      ]
+    }
+  ],
+  "logs": [
+    {
+      "service": "checkout-service",
+      "timestamp": "2026-12-12T09:58:00Z",
+      "severity": "INFO",
+      "message": "Checkout request completed",
+      "trace_id": "a8ccba77e2da44b5abfa81ecb6290c70"
+    },
+    {
+      "service": "checkout-service",
+      "timestamp": "2026-12-12T10:05:32Z",
+      "severity": "INFO",
+      "message": "Checkout request completed",
+      "trace_id": "8fcbd9b1507545c8b6c1dbc5c3d449ad"
+    },
+    {
+      "service": "checkout-service",
+      "timestamp": "2026-12-12T10:11:08Z",
+      "severity": "WARN",
+      "message": "Database connection acquisition delayed",
+      "trace_id": "a8d63538bcd141aeacb4d64267ab7e35"
+    },
+    {
+      "service": "checkout-service",
+      "timestamp": "2026-12-12T10:15:14Z",
+      "severity": "ERROR",
+      "message": "Database connection pool timeout",
+      "trace_id": "0af7651916cd43dd8448eb211c80319c"
+    },
+    {
+      "service": "checkout-service",
+      "timestamp": "2026-12-12T10:15:15Z",
+      "severity": "ERROR",
+      "message": "Checkout request failed after connection acquisition timeout",
+      "trace_id": "0af7651916cd43dd8448eb211c80319c"
+    },
+    {
+      "service": "checkout-service",
+      "timestamp": "2026-12-12T10:23:10Z",
+      "severity": "ERROR",
+      "message": "Failed to acquire database connection",
+      "trace_id": "c8c19c8d20924db9809a31d7a73ca80d"
+    }
+  ]
+}
