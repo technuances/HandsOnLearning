@@ -1,0 +1,18 @@
+{
+  "profiles": {
+    "OpenAIOnboarding": {
+      "commandName": "Project",
+      "commandLineArgs": "EMP-1042 --submit",
+      "environmentVariables": {
+        "Models__Provider": "openai"
+      }
+    },
+    "ClaudeOnboarding": {
+      "commandName": "Project",
+      "commandLineArgs": "EMP-1042 --submit",
+      "environmentVariables": {
+        "Models__Provider": "claude"
+      }
+    }
+  }
+}
