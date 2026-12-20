@@ -122,13 +122,19 @@ namespace OnboardingAgent.EnterpriseIntegration
                 // Preserve HTTP business errors such as 404
                 // and 409 instead of throwing for every
                 // non-success status code.
-                using var stream =
-                    await response.Content.ReadAsStreamAsync(
-                        cancellationToken);
+                string body = await response.Content.ReadAsStringAsync(cancellationToken);
 
-                using var document = await JsonDocument.ParseAsync(
-                    stream,
-                    cancellationToken: cancellationToken);
+                // Non-success HTTP responses may not contain a response body.
+                // Preserve the status code without attempting to parse empty JSON.
+                if (!response.IsSuccessStatusCode &&
+                    string.IsNullOrWhiteSpace(body))
+                {
+                    return new EnterpriseApiResponse(
+                        (int)response.StatusCode,
+                        JsonSerializer.SerializeToElement<object?>(null));
+                }
+
+                using var document = JsonDocument.Parse(body);
 
                 return new EnterpriseApiResponse(
                     (int)response.StatusCode,

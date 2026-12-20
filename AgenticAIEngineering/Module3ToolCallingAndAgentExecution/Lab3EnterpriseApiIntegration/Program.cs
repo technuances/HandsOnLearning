@@ -14,6 +14,7 @@ using OnboardingAgent.EnterpriseIntegration;
 using OnboardingAgent.ModelIntegration;
 using OnboardingAgent.Models;
 using OnboardingAgent.Runtime;
+using OnboardingAgent.Testing;
 using OnboardingAgent.Tools;
 
 namespace OnboardingAgent
@@ -26,6 +27,30 @@ namespace OnboardingAgent
     {
         static async Task Main(string[] args)
         {
+            IConfiguration configuration =
+                new ConfigurationBuilder()
+                    .SetBasePath(AppContext.BaseDirectory)
+                    .AddJsonFile("appsettings.json")
+                    .AddEnvironmentVariables()
+                    .Build();
+
+            string baseUrl = GetRequiredSetting(
+                configuration, "EnterpriseApi:BaseUrl");
+
+            int timeoutSeconds = int.Parse(
+                configuration["EnterpriseApi:TimeoutSeconds"] ?? "5");
+
+            // Self-tests exercise the agent runtime and enterprise APIs
+            // without invoking live models or authenticating with providers.
+            if (args is ["--self-test"])
+            {
+                await OnboardingSelfTests.RunAsync(
+                    new Uri(baseUrl),
+                    TimeSpan.FromSeconds(timeoutSeconds));
+
+                return;
+            }
+
             if (args.Length < 1 ||
                 args.Length > 2 ||
                 (args.Length == 2 && args[1] != "--submit"))
@@ -40,13 +65,6 @@ namespace OnboardingAgent
 
             bool allowSubmission =
                 args.Length == 2 && args[1] == "--submit";
-
-            IConfiguration configuration =
-                new ConfigurationBuilder()
-                    .SetBasePath(AppContext.BaseDirectory)
-                    .AddJsonFile("appsettings.json")
-                    .AddEnvironmentVariables()
-                    .Build();
 
             string modelKey =
                 GetRequiredSetting(
@@ -112,7 +130,7 @@ namespace OnboardingAgent
                     configuration,
                     "EnterpriseApi:BaseUrl");
 
-            int timeoutSeconds = int.Parse(
+            timeoutSeconds = int.Parse(
                 configuration["EnterpriseApi:TimeoutSeconds"]
                 ?? "5");
 

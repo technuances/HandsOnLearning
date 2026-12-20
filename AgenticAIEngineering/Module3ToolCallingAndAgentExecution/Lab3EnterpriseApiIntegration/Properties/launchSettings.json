@@ -13,6 +13,10 @@
       "environmentVariables": {
         "Models__Provider": "claude"
       }
+    },
+    "OnboardingSelfTest": {
+      "commandName": "Project",
+      "commandLineArgs": "--self-test"
     }
   }
 }
