@@ -1,0 +1,170 @@
+{
+  "incidentId": "INC-1002",
+  "service": "CheckoutService",
+  "environment": "Production",
+  "description": "Checkout Service p95 latency increased from 260 ms to 2450 ms and the error rate increased. Investigate the cause.",
+  "baselineWindow": {
+    "startUtc": "2026-12-20T11:30:00Z",
+    "endUtc": "2026-12-20T12:00:00Z"
+  },
+  "incidentWindow": {
+    "startUtc": "2026-12-20T12:00:00Z",
+    "endUtc": "2026-12-20T12:30:00Z"
+  },
+  "metrics": [
+    {
+      "metricName": "checkout.request.duration",
+      "aggregation": "p95",
+      "unit": "ms",
+      "dimensions": {
+        "service": "CheckoutService"
+      },
+      "baselineValue": 260,
+      "incidentValue": 2450
+    },
+    {
+      "metricName": "checkout.request.error_rate",
+      "aggregation": "mean",
+      "unit": "percent",
+      "dimensions": {
+        "service": "CheckoutService"
+      },
+      "baselineValue": 0.3,
+      "incidentValue": 3.5
+    },
+    {
+      "metricName": "checkout.request.rate",
+      "aggregation": "mean",
+      "unit": "requests_per_second",
+      "dimensions": {
+        "service": "CheckoutService"
+      },
+      "baselineValue": 122,
+      "incidentValue": 128
+    },
+    {
+      "metricName": "db.pool.active_connections",
+      "aggregation": "max",
+      "unit": "connections",
+      "dimensions": {
+        "service": "CheckoutService",
+        "dependency": "CheckoutDb"
+      },
+      "baselineValue": 26,
+      "incidentValue": 29
+    },
+    {
+      "metricName": "db.pool.configured_max",
+      "aggregation": "max",
+      "unit": "connections",
+      "dimensions": {
+        "service": "CheckoutService",
+        "dependency": "CheckoutDb"
+      },
+      "baselineValue": 50,
+      "incidentValue": 50
+    },
+    {
+      "metricName": "db.connection.acquire_duration",
+      "aggregation": "p95",
+      "unit": "ms",
+      "dimensions": {
+        "service": "CheckoutService",
+        "dependency": "CheckoutDb"
+      },
+      "baselineValue": 11,
+      "incidentValue": 14
+    },
+    {
+      "metricName": "db.transaction.duration",
+      "aggregation": "p95",
+      "unit": "ms",
+      "dimensions": {
+        "service": "CheckoutService",
+        "dependency": "CheckoutDb"
+      },
+      "baselineValue": 90,
+      "incidentValue": 94
+    },
+    {
+      "metricName": "db.transaction.active_over_2s",
+      "aggregation": "max",
+      "unit": "transactions",
+      "dimensions": {
+        "service": "CheckoutService",
+        "dependency": "CheckoutDb"
+      },
+      "baselineValue": 0,
+      "incidentValue": 0
+    },
+    {
+      "metricName": "payment.authorization.duration",
+      "aggregation": "p95",
+      "unit": "ms",
+      "dimensions": {
+        "service": "CheckoutService",
+        "dependency": "PaymentGateway"
+      },
+      "baselineValue": 200,
+      "incidentValue": 2200
+    },
+    {
+      "metricName": "payment.authorization.timeout_rate",
+      "aggregation": "mean",
+      "unit": "percent",
+      "dimensions": {
+        "service": "CheckoutService",
+        "dependency": "PaymentGateway"
+      },
+      "baselineValue": 0.1,
+      "incidentValue": 3.2
+    }
+  ],
+  "logs": [
+    {
+      "timestampUtc": "2026-12-20T12:04:32Z",
+      "service": "CheckoutService",
+      "level": "Warning",
+      "eventCode": "PAYMENT_REQUEST_TIMEOUT",
+      "traceId": "d4c04c818f3c4b7dbc98f7108b120441",
+      "message": "Payment authorization exceeded the configured 2500 ms dependency timeout.",
+      "dependency": "PaymentGateway"
+    },
+    {
+      "timestampUtc": "2026-12-20T12:04:33Z",
+      "service": "CheckoutService",
+      "level": "Error",
+      "eventCode": "CHECKOUT_REQUEST_FAILED",
+      "traceId": "d4c04c818f3c4b7dbc98f7108b120441",
+      "message": "Checkout request ended after payment authorization timed out.",
+      "dependency": "PaymentGateway"
+    },
+    {
+      "timestampUtc": "2026-12-20T12:10:18Z",
+      "service": "CheckoutService",
+      "level": "Warning",
+      "eventCode": "PAYMENT_RESPONSE_SLOW",
+      "traceId": "e51fcfa041134e9c8b1aa371a8320552",
+      "message": "Payment authorization response received after 2310 ms.",
+      "dependency": "PaymentGateway"
+    },
+    {
+      "timestampUtc": "2026-12-20T12:16:54Z",
+      "service": "CheckoutService",
+      "level": "Warning",
+      "eventCode": "PAYMENT_REQUEST_TIMEOUT",
+      "traceId": "f6f765a298de49c2b4158c7f21470663",
+      "message": "Payment authorization timed out waiting for the upstream response.",
+      "dependency": "PaymentGateway"
+    },
+    {
+      "timestampUtc": "2026-12-20T12:16:55Z",
+      "service": "CheckoutService",
+      "level": "Error",
+      "eventCode": "CHECKOUT_REQUEST_FAILED",
+      "traceId": "f6f765a298de49c2b4158c7f21470663",
+      "message": "Checkout request ended after payment authorization timed out.",
+      "dependency": "PaymentGateway"
+    }
+  ]
+}

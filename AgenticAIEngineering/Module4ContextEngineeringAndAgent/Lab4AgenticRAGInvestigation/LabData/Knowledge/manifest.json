@@ -1,0 +1,82 @@
+[
+  {
+    "documentId": "ARCH-CHECKOUT-001",
+    "title": "Checkout Service architecture",
+    "documentType": "Architecture",
+    "service": "CheckoutService",
+    "environment": "Production",
+    "revision": 3,
+    "updatedAtUtc": "2026-11-20T00:00:00Z",
+    "fileName": "CheckoutArchitecture.md"
+  },
+  {
+    "documentId": "RUNBOOK-DB-001",
+    "title": "Database connection pool exhaustion",
+    "documentType": "Runbook",
+    "service": "CheckoutService",
+    "environment": "Production",
+    "revision": 4,
+    "updatedAtUtc": "2026-10-17T00:00:00Z",
+    "fileName": "DatabaseConnectionPool.md"
+  },
+  {
+    "documentId": "RUNBOOK-DB-002",
+    "title": "Long-running database transactions",
+    "documentType": "Runbook",
+    "service": "CheckoutService",
+    "environment": "Production",
+    "revision": 2,
+    "updatedAtUtc": "2026-10-20T00:00:00Z",
+    "fileName": "DatabaseTransactions.md"
+  },
+  {
+    "documentId": "RUNBOOK-PAY-001",
+    "title": "Payment dependency latency",
+    "documentType": "Runbook",
+    "service": "CheckoutService",
+    "environment": "Production",
+    "revision": 3,
+    "updatedAtUtc": "2026-11-01T00:00:00Z",
+    "fileName": "PaymentDependencyLatency.md"
+  },
+  {
+    "documentId": "HIST-INC-0714",
+    "title": "Historical incident: checkout database connection saturation",
+    "documentType": "IncidentReport",
+    "service": "CheckoutService",
+    "environment": "Production",
+    "revision": 1,
+    "updatedAtUtc": "2026-07-16T00:00:00Z",
+    "fileName": "HistoricalDatabaseIncident.md"
+  },
+  {
+    "documentId": "HIST-INC-0922",
+    "title": "Historical incident: slow payment authorizations",
+    "documentType": "IncidentReport",
+    "service": "CheckoutService",
+    "environment": "Production",
+    "revision": 1,
+    "updatedAtUtc": "2026-09-24T00:00:00Z",
+    "fileName": "HistoricalPaymentIncident.md"
+  },
+  {
+    "documentId": "RUNBOOK-INV-001",
+    "title": "Inventory Service cache timeout",
+    "documentType": "Runbook",
+    "service": "InventoryService",
+    "environment": "Production",
+    "revision": 2,
+    "updatedAtUtc": "2026-10-02T00:00:00Z",
+    "fileName": "InventoryCacheTimeout.md"
+  },
+  {
+    "documentId": "RUNBOOK-STG-001",
+    "title": "Checkout database connection pool test configuration",
+    "documentType": "Runbook",
+    "service": "CheckoutService",
+    "environment": "Staging",
+    "revision": 1,
+    "updatedAtUtc": "2026-08-05T00:00:00Z",
+    "fileName": "StagingDatabasePool.md"
+  }
+]

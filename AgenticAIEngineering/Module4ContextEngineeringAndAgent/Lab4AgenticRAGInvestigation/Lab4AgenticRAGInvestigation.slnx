@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="InvestigationAgent/InvestigationAgent.csproj" />
+  <Project Path="KnowledgeIngestion/KnowledgeIngestion.csproj" Id="ed4f91d5-de75-4039-942e-8c2d11036970" />
+  <Project Path="Shared/Shared.csproj" Id="d1d276e3-892f-4bb9-85ad-fc55436e6871" />
+</Solution>

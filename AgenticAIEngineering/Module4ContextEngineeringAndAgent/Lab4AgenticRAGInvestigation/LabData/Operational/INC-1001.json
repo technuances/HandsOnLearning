@@ -1,0 +1,170 @@
+{
+  "incidentId": "INC-1001",
+  "service": "CheckoutService",
+  "environment": "Production",
+  "description": "Checkout Service p95 latency increased from 250 ms to 1800 ms and the error rate increased. Investigate the cause.",
+  "baselineWindow": {
+    "startUtc": "2026-12-20T09:30:00Z",
+    "endUtc": "2026-12-20T10:00:00Z"
+  },
+  "incidentWindow": {
+    "startUtc": "2026-12-20T10:00:00Z",
+    "endUtc": "2026-12-20T10:30:00Z"
+  },
+  "metrics": [
+    {
+      "metricName": "checkout.request.duration",
+      "aggregation": "p95",
+      "unit": "ms",
+      "dimensions": {
+        "service": "CheckoutService"
+      },
+      "baselineValue": 250,
+      "incidentValue": 1800
+    },
+    {
+      "metricName": "checkout.request.error_rate",
+      "aggregation": "mean",
+      "unit": "percent",
+      "dimensions": {
+        "service": "CheckoutService"
+      },
+      "baselineValue": 0.2,
+      "incidentValue": 2.3
+    },
+    {
+      "metricName": "checkout.request.rate",
+      "aggregation": "mean",
+      "unit": "requests_per_second",
+      "dimensions": {
+        "service": "CheckoutService"
+      },
+      "baselineValue": 120,
+      "incidentValue": 125
+    },
+    {
+      "metricName": "db.pool.active_connections",
+      "aggregation": "max",
+      "unit": "connections",
+      "dimensions": {
+        "service": "CheckoutService",
+        "dependency": "CheckoutDb"
+      },
+      "baselineValue": 28,
+      "incidentValue": 50
+    },
+    {
+      "metricName": "db.pool.configured_max",
+      "aggregation": "max",
+      "unit": "connections",
+      "dimensions": {
+        "service": "CheckoutService",
+        "dependency": "CheckoutDb"
+      },
+      "baselineValue": 50,
+      "incidentValue": 50
+    },
+    {
+      "metricName": "db.connection.acquire_duration",
+      "aggregation": "p95",
+      "unit": "ms",
+      "dimensions": {
+        "service": "CheckoutService",
+        "dependency": "CheckoutDb"
+      },
+      "baselineValue": 12,
+      "incidentValue": 1400
+    },
+    {
+      "metricName": "db.transaction.duration",
+      "aggregation": "p95",
+      "unit": "ms",
+      "dimensions": {
+        "service": "CheckoutService",
+        "dependency": "CheckoutDb"
+      },
+      "baselineValue": 85,
+      "incidentValue": 2500
+    },
+    {
+      "metricName": "db.transaction.active_over_2s",
+      "aggregation": "max",
+      "unit": "transactions",
+      "dimensions": {
+        "service": "CheckoutService",
+        "dependency": "CheckoutDb"
+      },
+      "baselineValue": 0,
+      "incidentValue": 24
+    },
+    {
+      "metricName": "payment.authorization.duration",
+      "aggregation": "p95",
+      "unit": "ms",
+      "dimensions": {
+        "service": "CheckoutService",
+        "dependency": "PaymentGateway"
+      },
+      "baselineValue": 190,
+      "incidentValue": 205
+    },
+    {
+      "metricName": "payment.authorization.timeout_rate",
+      "aggregation": "mean",
+      "unit": "percent",
+      "dimensions": {
+        "service": "CheckoutService",
+        "dependency": "PaymentGateway"
+      },
+      "baselineValue": 0.1,
+      "incidentValue": 0.1
+    }
+  ],
+  "logs": [
+    {
+      "timestampUtc": "2026-12-20T10:04:22Z",
+      "service": "CheckoutService",
+      "level": "Warning",
+      "eventCode": "DB_CONN_ACQUIRE_TIMEOUT",
+      "traceId": "a10c9e7f78b14f13a5cb50cf79e80111",
+      "message": "Could not acquire a CheckoutDb connection within the configured 1500 ms wait.",
+      "dependency": "CheckoutDb"
+    },
+    {
+      "timestampUtc": "2026-12-20T10:04:23Z",
+      "service": "CheckoutService",
+      "level": "Error",
+      "eventCode": "CHECKOUT_REQUEST_FAILED",
+      "traceId": "a10c9e7f78b14f13a5cb50cf79e80111",
+      "message": "Checkout request failed after database connection acquisition timed out.",
+      "dependency": "CheckoutDb"
+    },
+    {
+      "timestampUtc": "2026-12-20T10:09:12Z",
+      "service": "CheckoutService",
+      "level": "Warning",
+      "eventCode": "DB_TRANSACTION_SLOW",
+      "traceId": "b2b19a5d3ff744ac9e51af8107090212",
+      "message": "Database transaction completed after 2810 ms; operation details not captured.",
+      "dependency": "CheckoutDb"
+    },
+    {
+      "timestampUtc": "2026-12-20T10:12:41Z",
+      "service": "CheckoutService",
+      "level": "Warning",
+      "eventCode": "DB_CONN_ACQUIRE_TIMEOUT",
+      "traceId": "c324f381698046e2972cfbac12000323",
+      "message": "Connection acquisition timeout; active pool connections at configured capacity.",
+      "dependency": "CheckoutDb"
+    },
+    {
+      "timestampUtc": "2026-12-20T10:12:42Z",
+      "service": "CheckoutService",
+      "level": "Error",
+      "eventCode": "CHECKOUT_REQUEST_FAILED",
+      "traceId": "c324f381698046e2972cfbac12000323",
+      "message": "Checkout request failed after database connection acquisition timed out.",
+      "dependency": "CheckoutDb"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "profiles": {
+    "LexicalSearch": {
+      "commandName": "Project",
+      "commandLineArgs": "--search lexical \"database connection acquisition timeout\""
+    },
+    "VectorSearch": {
+      "commandName": "Project",
+      "commandLineArgs": "--search vector \"database connection acquisition timeout\""
+    },
+    "HybridSearch": {
+      "commandName": "Project",
+      "commandLineArgs": "--search hybrid \"database connection acquisition timeout\""
+    },
+    "CompareSearch": {
+      "commandName": "Project",
+      "commandLineArgs": "--search all \"database connection acquisition timeout\""
+    },
+    "BaselineHybrid": {
+      "commandName": "Project",
+      "commandLineArgs": "--search hybrid \"Requests are waiting too long for an available database connection\""
+    },
+    "RewrittenHybrid": {
+      "commandName": "Project",
+      "commandLineArgs": "--search hybrid \"Requests are waiting too long for an available database connection\" --rewrite"
+    },
+    "ScopedHybrid": {
+      "commandName": "Project",
+      "commandLineArgs": "--search hybrid \"Requests are waiting too long for an available database connection\" --rewrite --scope CheckoutService Production"
+    },
+    "SemanticHybrid": {
+      "commandName": "Project",
+      "commandLineArgs": "--search hybrid \"Requests are waiting too long for an available database connection\" --rewrite --scope CheckoutService Production --semantic"
+    },
+    "InspectIncident1001": {
+      "commandName": "Project",
+      "commandLineArgs": "--inspect-incident INC-1001"
+    },
+    "InspectIncident1002": {
+      "commandName": "Project",
+      "commandLineArgs": "--inspect-incident INC-1002"
+    },
+    "TestDatabaseInvestigationTools": {
+      "commandName": "Project",
+      "commandLineArgs": "--test-tools INC-1001 \"database connection acquisition timeout troubleshooting\""
+    },
+    "TestPaymentInvestigationTools": {
+      "commandName": "Project",
+      "commandLineArgs": "--test-tools INC-1002 \"payment authorization timeout troubleshooting\""
+    },
+    "InvestigateIncident1001": {
+      "commandName": "Project",
+      "commandLineArgs": "--investigate INC-1001"
+    },
+    "InvestigateIncident1002": {
+      "commandName": "Project",
+      "commandLineArgs": "--investigate INC-1002"
+    },
+    "EvaluateIncident1001": {
+      "commandName": "Project",
+      "commandLineArgs": "--investigate INC-1001 --evaluate"
+    },
+    "EvaluateIncident1002": {
+      "commandName": "Project",
+      "commandLineArgs": "--investigate INC-1002 --evaluate"
+    }
+  }
+}
